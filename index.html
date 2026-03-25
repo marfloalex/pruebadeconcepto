@@ -1,0 +1,1105 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500&display=swap');
+
+  :root {
+    --rojo: #C0392B;
+    --negro: #111111;
+    --gris: #2C2C2C;
+    --gris-medio: #555;
+    --gris-claro: #E8E8E8;
+    --blanco: #F9F9F7;
+    --acento: #E74C3C;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  #roltexs {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--negro);
+    color: var(--blanco);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  .nav {
+    background: #0A0A0A;
+    border-bottom: 2px solid var(--rojo);
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--blanco);
+  }
+  .nav-logo span { color: var(--rojo); }
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: #AAA;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--blanco); }
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+  .btn-cart {
+    background: var(--rojo);
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+  }
+  .btn-cart:hover { background: #A93226; }
+  .cart-count {
+    background: white;
+    color: var(--rojo);
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* PÁGINAS */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0A0A0A 0%, #1a0a0a 50%, #0A0A0A 100%);
+    border-bottom: 1px solid #222;
+    padding: 4rem 1.5rem 3rem;
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 60px solid rgba(192,57,43,0.08);
+    right: -80px; top: -80px;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 30px solid rgba(192,57,43,0.05);
+    right: 120px; bottom: -40px;
+  }
+  .hero-content { flex: 1; max-width: 560px; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(192,57,43,0.15);
+    border: 1px solid rgba(192,57,43,0.3);
+    color: #E74C3C;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+  }
+  .hero h1 em { color: var(--rojo); font-style: normal; }
+  .hero p {
+    color: #999;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    max-width: 400px;
+  }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--rojo);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: #A93226; }
+  .btn-outline {
+    background: transparent;
+    color: var(--blanco);
+    border: 1px solid #444;
+    padding: 12px 28px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .btn-outline:hover { border-color: #888; }
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid #222;
+  }
+  .hero-stat span { display: block; }
+  .hero-stat .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--rojo);
+    letter-spacing: 1px;
+  }
+  .hero-stat .lbl { font-size: 12px; color: #666; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* CATEGORÍAS */
+  .section { padding: 3rem 1.5rem; }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+  }
+  .section-sub { color: #666; font-size: 13px; margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 1px; }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .cat-card {
+    background: #181818;
+    border: 1px solid #2A2A2A;
+    border-radius: 8px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    text-align: center;
+  }
+  .cat-card:hover { border-color: var(--rojo); background: #1F1010; }
+  .cat-icon {
+    width: 56px; height: 56px;
+    background: rgba(192,57,43,0.12);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 24px;
+  }
+  .cat-card h3 { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .cat-card p { font-size: 12px; color: #666; }
+
+  /* BÚSQUEDA */
+  .search-bar {
+    background: #181818;
+    border: 1px solid #2A2A2A;
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  .search-bar input {
+    background: transparent;
+    border: none;
+    color: var(--blanco);
+    font-size: 14px;
+    flex: 1;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .search-bar input::placeholder { color: #555; }
+  .search-bar select {
+    background: #222;
+    border: 1px solid #333;
+    color: #AAA;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+  }
+  .btn-search {
+    background: var(--rojo);
+    border: none;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* TABLA DE PRECIOS */
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: #141414;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .price-table thead tr { background: #1E1E1E; border-bottom: 2px solid var(--rojo); }
+  .price-table th {
+    padding: 12px 16px;
+    text-align: left;
+    color: #AAA;
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .price-table th.marca { color: var(--blanco); }
+  .price-table td { padding: 11px 16px; border-bottom: 1px solid #1E1E1E; color: #CCC; }
+  .price-table tr:last-child td { border-bottom: none; }
+  .price-table tr:hover td { background: #1A1A1A; }
+  .price-table .ref { font-family: 'Bebas Neue', sans-serif; font-size: 15px; color: var(--blanco); letter-spacing: 1px; }
+  .precio { font-weight: 500; color: var(--blanco); }
+  .precio-min { color: #2ECC71 !important; font-weight: 700 !important; }
+  .btn-add-small {
+    background: var(--rojo);
+    border: none;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .btn-add-small:hover { background: #A93226; }
+
+  /* PRODUCTOS */
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .prod-card {
+    background: #181818;
+    border: 1px solid #2A2A2A;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .prod-card:hover { border-color: var(--rojo); transform: translateY(-2px); }
+  .prod-img {
+    height: 140px;
+    background: #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    border-bottom: 1px solid #2A2A2A;
+  }
+  .prod-info { padding: 1rem; }
+  .prod-marca { font-size: 11px; color: var(--rojo); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .prod-ref { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 1px; margin-bottom: 4px; }
+  .prod-desc { font-size: 12px; color: #666; margin-bottom: 12px; }
+  .prod-footer { display: flex; align-items: center; justify-content: space-between; }
+  .prod-precio { font-size: 16px; font-weight: 500; color: var(--blanco); }
+  .prod-precio small { font-size: 11px; color: #555; display: block; }
+  .btn-carrito {
+    background: var(--rojo);
+    border: none;
+    color: white;
+    width: 34px; height: 34px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .btn-carrito:hover { background: #A93226; }
+  .stock-badge {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .stock-ok { background: rgba(46,204,113,0.12); color: #2ECC71; border: 1px solid rgba(46,204,113,0.2); }
+  .stock-low { background: rgba(231,76,60,0.12); color: #E74C3C; border: 1px solid rgba(231,76,60,0.2); }
+
+  /* CARRITO */
+  .cart-table { width: 100%; font-size: 14px; }
+  .cart-table th { text-align: left; padding: 8px 12px; color: #666; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #222; }
+  .cart-table td { padding: 12px; border-bottom: 1px solid #1A1A1A; vertical-align: middle; }
+  .cart-table tr:last-child td { border-bottom: none; }
+  .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+  .qty-btn {
+    width: 28px; height: 28px;
+    background: #222;
+    border: 1px solid #333;
+    color: var(--blanco);
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qty-btn:hover { background: #333; }
+  .qty-num { min-width: 24px; text-align: center; font-weight: 500; }
+  .cart-summary {
+    background: #181818;
+    border: 1px solid #2A2A2A;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .cart-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; color: #AAA; }
+  .cart-row.total { border-top: 1px solid #2A2A2A; margin-top: 8px; padding-top: 12px; font-size: 18px; color: var(--blanco); font-weight: 500; }
+  .cart-empty { text-align: center; padding: 4rem; color: #444; }
+  .cart-empty .icon { font-size: 48px; margin-bottom: 1rem; }
+  .cart-empty p { font-size: 14px; }
+
+  /* COTIZACIÓN */
+  .quot-form { max-width: 600px; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label { display: block; font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    background: #181818;
+    border: 1px solid #2A2A2A;
+    color: var(--blanco);
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--rojo); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .quot-products { margin: 1.5rem 0; }
+  .quot-item {
+    display: flex; align-items: center; gap: 12px;
+    background: #181818;
+    border: 1px solid #2A2A2A;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+  }
+  .quot-item .ref { font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 1px; flex: 1; }
+  .quot-item .marca { font-size: 12px; color: var(--rojo); }
+  .quot-item .cant { font-size: 13px; color: #888; }
+  .toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: #2ECC71;
+    color: #0A2010;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    display: none;
+    z-index: 999;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  /* TABS */
+  .tabs { display: flex; gap: 4px; margin-bottom: 2rem; border-bottom: 1px solid #222; }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    color: #666;
+    padding: 10px 20px;
+    font-size: 13px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab-btn.active { color: var(--blanco); border-bottom-color: var(--rojo); }
+  .tab-btn:hover { color: #CCC; }
+
+  /* MARCAS */
+  .marcas-bar {
+    display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+  }
+  .marca-btn {
+    background: #181818;
+    border: 1px solid #2A2A2A;
+    color: #888;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .marca-btn.active, .marca-btn:hover { background: var(--rojo); border-color: var(--rojo); color: white; }
+
+  /* INFO BOXES */
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .info-box {
+    background: #181818;
+    border: 1px solid #2A2A2A;
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .info-box .ico { font-size: 28px; margin-bottom: 0.75rem; }
+  .info-box h4 { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .info-box p { font-size: 12px; color: #666; }
+
+  /* FOOTER */
+  .footer {
+    background: #0A0A0A;
+    border-top: 1px solid #1A1A1A;
+    padding: 2rem 1.5rem;
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2rem;
+  }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 3px; margin-bottom: 0.75rem; }
+  .footer-logo span { color: var(--rojo); }
+  .footer p { font-size: 13px; color: #555; line-height: 1.6; }
+  .footer h5 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #888; margin-bottom: 1rem; }
+  .footer ul { list-style: none; }
+  .footer ul li { margin-bottom: 8px; }
+  .footer ul li a { font-size: 13px; color: #555; text-decoration: none; cursor: pointer; }
+  .footer ul li a:hover { color: #CCC; }
+  .footer-bottom {
+    background: #0A0A0A;
+    border-top: 1px solid #1A1A1A;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom p { font-size: 12px; color: #444; }
+
+  /* PAGO */
+  .pago-steps { display: flex; gap: 8px; margin-bottom: 2rem; }
+  .pago-step { flex: 1; text-align: center; padding: 8px; border-radius: 4px; font-size: 12px; background: #181818; border: 1px solid #2A2A2A; color: #555; }
+  .pago-step.active { background: rgba(192,57,43,0.15); border-color: var(--rojo); color: var(--blanco); }
+  .pago-metodos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 1.5rem 0; }
+  .pago-metodo {
+    background: #181818; border: 2px solid #2A2A2A; border-radius: 8px;
+    padding: 1rem; cursor: pointer; text-align: center; transition: all 0.2s;
+  }
+  .pago-metodo:hover, .pago-metodo.selected { border-color: var(--rojo); background: #1F1010; }
+  .pago-metodo .pm-icon { font-size: 24px; margin-bottom: 6px; }
+  .pago-metodo span { font-size: 13px; color: #AAA; display: block; }
+  .ssl-badge { display: flex; align-items: center; gap: 6px; color: #2ECC71; font-size: 12px; margin-top: 1rem; }
+</style>
+
+<div id="roltexs">
+
+<nav class="nav">
+  <div class="nav-logo">ROLT<span>EX</span>S</div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('inicio')" class="active" id="link-inicio">Inicio</a></li>
+    <li><a onclick="showPage('catalogo')" id="link-catalogo">Catálogo</a></li>
+    <li><a onclick="showPage('cotizar')" id="link-cotizar">Cotizar</a></li>
+    <li><a onclick="showPage('contacto')" id="link-contacto">Contacto</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-cart" onclick="showPage('carrito')">
+      🛒 Carrito <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- INICIO -->
+<div class="page active" id="page-inicio">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Distribución Autorizada Colombia</div>
+      <h1>Rodamientos y <em>Retenedores</em> al Mejor Precio</h1>
+      <p>Distribuidor oficial KOYO, NTN, FAG y NACHI. Carros y motos con envío a todo el país.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('catalogo')">Ver catálogo</button>
+        <button class="btn-outline" onclick="showPage('cotizar')">Solicitar cotización</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="num">500+</span><span class="lbl">Referencias</span></div>
+        <div class="hero-stat"><span class="num">4</span><span class="lbl">Marcas</span></div>
+        <div class="hero-stat"><span class="num">24h</span><span class="lbl">Despacho</span></div>
+        <div class="hero-stat"><span class="num">+10</span><span class="lbl">Años exp.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Categorías</div>
+    <div class="section-sub">Encuentra lo que necesitas</div>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="filterCat('carro')">
+        <div class="cat-icon">🚗</div>
+        <h3>Rodamientos Carro</h3>
+        <p>Todas las referencias</p>
+      </div>
+      <div class="cat-card" onclick="filterCat('moto')">
+        <div class="cat-icon">🏍️</div>
+        <h3>Rodamientos Moto</h3>
+        <p>Marcas principales</p>
+      </div>
+      <div class="cat-card" onclick="filterCat('retenedor')">
+        <div class="cat-icon">⚙️</div>
+        <h3>Retenedores</h3>
+        <p>Para todo tipo de vehículo</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="background:#0F0F0F; border-top:1px solid #1A1A1A; border-bottom:1px solid #1A1A1A;">
+    <div class="section-title">Tabla de Precios</div>
+    <div class="section-sub">Comparativo por marca — precios en COP sin IVA</div>
+    <table class="price-table" id="mainPriceTable"></table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Productos Destacados</div>
+    <div class="section-sub">Los más vendidos</div>
+    <div class="prod-grid" id="featuredGrid"></div>
+  </div>
+
+  <div class="section" style="background:#0F0F0F; border-top:1px solid #1A1A1A; border-bottom:1px solid #1A1A1A;">
+    <div class="info-grid">
+      <div class="info-box"><div class="ico">🚚</div><h4>Envío Nacional</h4><p>Despacho en 24h hábiles a todo Colombia</p></div>
+      <div class="info-box"><div class="ico">🔒</div><h4>Pago Seguro</h4><p>Wompi y MercadoPago certificados PCI DSS</p></div>
+      <div class="info-box"><div class="ico">✅</div><h4>Garantía</h4><p>Productos 100% originales con factura</p></div>
+      <div class="info-box"><div class="ico">📞</div><h4>Soporte</h4><p>Asesoría técnica por WhatsApp</p></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div>
+      <div class="footer-logo">ROLT<span>EX</span>S</div>
+      <p>Distribución de rodamientos y retenedores para carros y motos. Bogotá, Colombia.</p>
+    </div>
+    <div>
+      <h5>Navegación</h5>
+      <ul>
+        <li><a onclick="showPage('catalogo')">Catálogo</a></li>
+        <li><a onclick="showPage('cotizar')">Cotizar</a></li>
+        <li><a onclick="showPage('contacto')">Contacto</a></li>
+        <li><a>Política de privacidad</a></li>
+        <li><a>Términos y condiciones</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contacto</h5>
+      <ul>
+        <li><a>📍 Bogotá, Colombia</a></li>
+        <li><a>📞 +57 300 000 0000</a></li>
+        <li><a>💬 WhatsApp</a></li>
+        <li><a>✉️ info@roltexs.com</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>© 2026 ROLTEXS — Todos los derechos reservados</p>
+    <p>Ley 1581 de 2012 — Protección de datos</p>
+  </div>
+</div>
+
+<!-- CATÁLOGO -->
+<div class="page" id="page-catalogo">
+  <div class="section">
+    <div class="section-title">Catálogo</div>
+    <div class="section-sub">Busca por referencia o filtra por marca y categoría</div>
+
+    <div class="search-bar">
+      <span style="color:#555; font-size:16px;">🔍</span>
+      <input type="text" id="searchInput" placeholder="Buscar por referencia (ej: 6201-2RS)..." oninput="filterProducts()">
+      <select id="filterMarca" onchange="filterProducts()">
+        <option value="">Todas las marcas</option>
+        <option>KOYO</option><option>NTN</option><option>FAG</option><option>NACHI</option>
+      </select>
+      <select id="filterCatSelect" onchange="filterProducts()">
+        <option value="">Todas las categorías</option>
+        <option value="carro">Rodamientos Carro</option>
+        <option value="moto">Rodamientos Moto</option>
+        <option value="retenedor">Retenedores</option>
+      </select>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="setView('grid', this)">🔲 Cuadrícula</button>
+      <button class="tab-btn" onclick="setView('table', this)">📋 Tabla comparativa</button>
+    </div>
+
+    <div id="gridView">
+      <div class="marcas-bar" id="marcasBar">
+        <button class="marca-btn active" onclick="setMarca('', this)">Todas</button>
+        <button class="marca-btn" onclick="setMarca('KOYO', this)">KOYO</button>
+        <button class="marca-btn" onclick="setMarca('NTN', this)">NTN</button>
+        <button class="marca-btn" onclick="setMarca('FAG', this)">FAG</button>
+        <button class="marca-btn" onclick="setMarca('NACHI', this)">NACHI</button>
+      </div>
+      <div class="prod-grid" id="catalogGrid"></div>
+    </div>
+
+    <div id="tableView" style="display:none;">
+      <table class="price-table" id="catalogTable"></table>
+    </div>
+  </div>
+</div>
+
+<!-- CARRITO -->
+<div class="page" id="page-carrito">
+  <div class="section">
+    <div class="section-title">Carrito de Compras</div>
+    <div id="cartContent"></div>
+    <div id="checkoutArea" style="display:none;">
+      <button class="btn-primary" style="width:100%; margin-top:1rem; padding:14px;" onclick="showPage('pago')">
+        Proceder al pago →
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGO -->
+<div class="page" id="page-pago">
+  <div class="section">
+    <div class="section-title">Checkout</div>
+    <div class="pago-steps">
+      <div class="pago-step active">1. Datos</div>
+      <div class="pago-step active">2. Método</div>
+      <div class="pago-step">3. Confirmación</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; max-width:900px;">
+      <div>
+        <div style="font-size:14px; font-weight:500; margin-bottom:1rem; color:#888; text-transform:uppercase; letter-spacing:1px;">Datos de entrega</div>
+        <div class="form-row" style="margin-bottom:1rem;">
+          <div class="form-group"><label>Nombre</label><input placeholder="Juan García"></div>
+          <div class="form-group"><label>Teléfono</label><input placeholder="300 000 0000"></div>
+        </div>
+        <div class="form-group"><label>Correo electrónico</label><input placeholder="correo@email.com"></div>
+        <div class="form-group"><label>Dirección de entrega</label><input placeholder="Calle 123 #45-67, Bogotá"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Ciudad</label><input placeholder="Bogotá"></div>
+          <div class="form-group"><label>Departamento</label>
+            <select style="background:#181818; border:1px solid #2A2A2A; color:#AAA; padding:10px 14px; border-radius:4px; font-size:14px; outline:none; width:100%;">
+              <option>Cundinamarca</option><option>Antioquia</option><option>Valle del Cauca</option><option>Otro</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:14px; font-weight:500; margin-bottom:1rem; color:#888; text-transform:uppercase; letter-spacing:1px;">Método de pago</div>
+        <div class="pago-metodos">
+          <div class="pago-metodo selected" onclick="selectPago(this)">
+            <div class="pm-icon">💳</div>
+            <span>Tarjeta crédito/débito</span>
+          </div>
+          <div class="pago-metodo" onclick="selectPago(this)">
+            <div class="pm-icon">🏦</div>
+            <span>PSE</span>
+          </div>
+          <div class="pago-metodo" onclick="selectPago(this)">
+            <div class="pm-icon">📱</div>
+            <span>Nequi</span>
+          </div>
+          <div class="pago-metodo" onclick="selectPago(this)">
+            <div class="pm-icon">🔁</div>
+            <span>Transferencia</span>
+          </div>
+        </div>
+        <div id="pagoResumen" style="background:#181818; border:1px solid #2A2A2A; border-radius:8px; padding:1.2rem; margin-top:1rem;"></div>
+        <div class="ssl-badge">🔒 Transacción cifrada SSL — No almacenamos datos bancarios</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:1rem;">
+          <button class="btn-outline" onclick="showPage('carrito')">← Volver</button>
+          <button class="btn-primary" onclick="confirmarPago()">Confirmar pago →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COTIZACIÓN -->
+<div class="page" id="page-cotizar">
+  <div class="section">
+    <div class="section-title">Solicitar Cotización</div>
+    <div class="section-sub">Recibe precios especiales para compras al por mayor</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; max-width:900px;">
+      <div class="quot-form">
+        <div class="form-row">
+          <div class="form-group"><label>Nombre completo</label><input id="qNombre" placeholder="Tu nombre"></div>
+          <div class="form-group"><label>Empresa</label><input id="qEmpresa" placeholder="Nombre empresa (opc.)"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Correo</label><input id="qEmail" placeholder="correo@email.com"></div>
+          <div class="form-group"><label>Teléfono / WhatsApp</label><input id="qTel" placeholder="300 000 0000"></div>
+        </div>
+        <div class="form-group">
+          <label>Ciudad</label>
+          <input id="qCiudad" placeholder="Ciudad de entrega">
+        </div>
+        <div class="form-group">
+          <label>Referencias a cotizar</label>
+          <textarea id="qRefs" placeholder="Ej: 6201-2RS x10 KOYO, 6202-2RS x5 FAG..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Mensaje adicional</label>
+          <textarea id="qMsg" placeholder="Frecuencia de compra, condiciones especiales, etc."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%; padding:13px;" onclick="enviarCotizacion()">
+          Enviar solicitud de cotización
+        </button>
+      </div>
+      <div>
+        <div style="font-size:14px; font-weight:500; margin-bottom:1rem; color:#888; text-transform:uppercase; letter-spacing:1px;">Productos del carrito</div>
+        <div id="quotCart"></div>
+        <div style="background:#181818; border:1px solid #2A2A2A; border-radius:8px; padding:1.2rem; margin-top:1.5rem;">
+          <div style="font-size:12px; color:#666; margin-bottom:8px; text-transform:uppercase; letter-spacing:1px;">¿Cómo funciona?</div>
+          <div style="font-size:13px; color:#888; line-height:1.7;">
+            1. Completa el formulario<br>
+            2. Recibes cotización en menos de 2h<br>
+            3. Confirmas y realizas el pago<br>
+            4. Despacho en 24h hábiles
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACTO -->
+<div class="page" id="page-contacto">
+  <div class="section">
+    <div class="section-title">Contacto</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; max-width:900px;">
+      <div>
+        <div class="form-group"><label>Nombre</label><input placeholder="Tu nombre"></div>
+        <div class="form-group"><label>Correo</label><input placeholder="correo@email.com"></div>
+        <div class="form-group"><label>Asunto</label>
+          <select style="background:#181818; border:1px solid #2A2A2A; color:#AAA; padding:10px 14px; border-radius:4px; font-size:14px; outline:none; width:100%;">
+            <option>Consulta de productos</option>
+            <option>Soporte técnico</option>
+            <option>Estado de pedido</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Mensaje</label><textarea placeholder="Escribe tu mensaje..."></textarea></div>
+        <button class="btn-primary" style="width:100%; padding:13px;" onclick="showToast('✓ Mensaje enviado — Te contactaremos pronto')">
+          Enviar mensaje
+        </button>
+      </div>
+      <div>
+        <div style="background:#181818; border:1px solid #2A2A2A; border-radius:8px; padding:1.5rem; margin-bottom:1rem;">
+          <h4 style="font-size:14px; margin-bottom:1rem; color:#888; text-transform:uppercase; letter-spacing:1px;">Información de contacto</h4>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; gap:12px; align-items:center;">
+              <span style="font-size:18px; width:28px; text-align:center;">📍</span>
+              <div><div style="font-size:13px; font-weight:500;">Bogotá, Colombia</div><div style="font-size:12px; color:#666;">Calle 123 #45-67</div></div>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center;">
+              <span style="font-size:18px; width:28px; text-align:center;">📞</span>
+              <div><div style="font-size:13px; font-weight:500;">+57 300 000 0000</div><div style="font-size:12px; color:#666;">Lun–Sáb 8am–6pm</div></div>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center;">
+              <span style="font-size:18px; width:28px; text-align:center;">💬</span>
+              <div><div style="font-size:13px; font-weight:500;">WhatsApp</div><div style="font-size:12px; color:#666;">Respuesta inmediata</div></div>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center;">
+              <span style="font-size:18px; width:28px; text-align:center;">✉️</span>
+              <div><div style="font-size:13px; font-weight:500;">info@roltexs.com</div><div style="font-size:12px; color:#666;">Respuesta en 2h</div></div>
+            </div>
+          </div>
+        </div>
+        <div style="background:#181818; border:1px solid #2A2A2A; border-radius:8px; height:160px; display:flex; align-items:center; justify-content:center; color:#444; font-size:13px;">
+          📍 Google Maps — Bogotá, Colombia
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const productos = [
+  { ref:'6201-2RS', nombre:'Rodamiento rígido bolas', cat:'carro', koyo:17000, ntn:19000, fag:26000, nachi:16000, stock:45, desc:'Rodamiento rígido bolas 12x32x10mm' },
+  { ref:'6202-2RS', nombre:'Rodamiento rígido bolas', cat:'carro', koyo:19000, ntn:21000, fag:28000, nachi:18000, stock:38, desc:'Rodamiento rígido bolas 15x35x11mm' },
+  { ref:'6203-2RS', nombre:'Rodamiento rígido bolas', cat:'carro', koyo:22000, ntn:26000, fag:35000, nachi:21000, stock:60, desc:'Rodamiento rígido bolas 17x40x12mm' },
+  { ref:'6204-2RS', nombre:'Rodamiento rígido bolas', cat:'carro', koyo:25000, ntn:28000, fag:38000, nachi:23000, stock:52, desc:'Rodamiento rígido bolas 20x47x14mm' },
+  { ref:'6205-2RS', nombre:'Rodamiento rígido bolas', cat:'carro', koyo:27000, ntn:31000, fag:42000, nachi:26000, stock:41, desc:'Rodamiento rígido bolas 25x52x15mm' },
+  { ref:'6301-2RS', nombre:'Rodamiento serie 300', cat:'moto', koyo:18000, ntn:20000, fag:28000, nachi:17000, stock:33, desc:'Rodamiento rígido bolas 12x37x12mm' },
+  { ref:'6302-2RS', nombre:'Rodamiento serie 300', cat:'moto', koyo:20000, ntn:23000, fag:30000, nachi:19000, stock:28, desc:'Rodamiento rígido bolas 15x42x13mm' },
+  { ref:'6303-2RS', nombre:'Rodamiento serie 300', cat:'moto', koyo:23000, ntn:27000, fag:36000, nachi:22000, stock:15, desc:'Rodamiento rígido bolas 17x47x14mm' },
+  { ref:'RET-25x42', nombre:'Retenedor radial', cat:'retenedor', koyo:8000, ntn:9000, fag:12000, nachi:7500, stock:80, desc:'Retén de aceite 25x42x7mm' },
+  { ref:'RET-30x47', nombre:'Retenedor radial', cat:'retenedor', koyo:9000, ntn:10000, fag:14000, nachi:8500, stock:65, desc:'Retén de aceite 30x47x8mm' },
+  { ref:'RET-35x55', nombre:'Retenedor labio', cat:'retenedor', koyo:11000, ntn:12500, fag:17000, nachi:10500, stock:55, desc:'Retén labio 35x55x10mm' },
+  { ref:'6206-2RS', nombre:'Rodamiento rígido bolas', cat:'carro', koyo:31000, ntn:35000, fag:47000, nachi:29000, stock:37, desc:'Rodamiento rígido bolas 30x62x16mm' },
+];
+
+let cart = [];
+let filteredCat = '';
+let filteredMarca = '';
+let currentSearchTerm = '';
+
+function fmt(n) { return '$' + n.toLocaleString('es-CO'); }
+function minPrecio(p) { return Math.min(p.koyo, p.ntn, p.fag, p.nachi); }
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const link = document.getElementById('link-' + id);
+  if(link) link.classList.add('active');
+  if(id === 'carrito') renderCart();
+  if(id === 'pago') renderPagoResumen();
+  if(id === 'cotizar') renderQuotCart();
+  window.scrollTo(0, 0);
+}
+
+function filterCat(cat) {
+  filteredCat = cat;
+  showPage('catalogo');
+  document.getElementById('filterCatSelect').value = cat;
+  filterProducts();
+}
+
+function buildPriceTable(data, containerId) {
+  const t = document.getElementById(containerId);
+  t.innerHTML = `<thead><tr>
+    <th>Referencia</th><th>Descripción</th>
+    <th class="marca">KOYO</th><th class="marca">NTN</th><th class="marca">FAG</th><th class="marca">NACHI</th>
+    <th></th></tr></thead><tbody>` +
+  data.map(p => {
+    const min = minPrecio(p);
+    const cell = (v) => `<td class="precio ${v===min?'precio-min':''}">${fmt(v)}</td>`;
+    return `<tr>
+      <td class="ref">${p.ref}</td>
+      <td style="font-size:12px; color:#666;">${p.desc}</td>
+      ${cell(p.koyo)}${cell(p.ntn)}${cell(p.fag)}${cell(p.nachi)}
+      <td><button class="btn-add-small" onclick="addToCart('${p.ref}','${p.nombre}','KOYO',${p.koyo})">+ Agregar</button></td>
+    </tr>`;
+  }).join('') + '</tbody>';
+}
+
+buildPriceTable(productos.slice(0,6), 'mainPriceTable');
+
+function buildFeatured() {
+  const grid = document.getElementById('featuredGrid');
+  const featured = productos.slice(0, 8);
+  grid.innerHTML = featured.map(p => prodCard(p, 'KOYO', p.koyo)).join('');
+}
+
+function prodCard(p, marca, precio) {
+  const icons = { carro:'🔩', moto:'⚙️', retenedor:'🔘' };
+  const stockClass = p.stock > 20 ? 'stock-ok' : 'stock-low';
+  const stockLabel = p.stock > 20 ? `En stock (${p.stock})` : `Últimas unidades (${p.stock})`;
+  return `<div class="prod-card">
+    <div class="prod-img">${icons[p.cat] || '🔩'}</div>
+    <div class="prod-info">
+      <div class="prod-marca">${marca}</div>
+      <div class="prod-ref">${p.ref}</div>
+      <div class="stock-badge ${stockClass}">${stockLabel}</div>
+      <div class="prod-desc">${p.desc}</div>
+      <div class="prod-footer">
+        <div class="prod-precio">${fmt(precio)}<small>+ IVA</small></div>
+        <button class="btn-carrito" onclick="addToCart('${p.ref}','${p.nombre}','${marca}',${precio})" title="Agregar al carrito">+</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+buildFeatured();
+
+let currentMarcaFilter = '';
+
+function setMarca(m, btn) {
+  currentMarcaFilter = m;
+  document.querySelectorAll('.marca-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCatalogGrid();
+}
+
+function filterProducts() {
+  currentSearchTerm = document.getElementById('searchInput').value.toLowerCase();
+  filteredMarca = document.getElementById('filterMarca').value;
+  filteredCat = document.getElementById('filterCatSelect').value;
+  renderCatalogGrid();
+  buildCatalogTable();
+}
+
+function getFilteredProducts() {
+  return productos.filter(p => {
+    const matchSearch = !currentSearchTerm || p.ref.toLowerCase().includes(currentSearchTerm) || p.nombre.toLowerCase().includes(currentSearchTerm);
+    const matchMarca = !filteredMarca && !currentMarcaFilter ? true : (filteredMarca || currentMarcaFilter) ? true : true;
+    const matchCat = !filteredCat || p.cat === filteredCat;
+    return matchSearch && matchCat;
+  });
+}
+
+function renderCatalogGrid() {
+  const marcas = ['KOYO','NTN','FAG','NACHI'];
+  const priceKey = { 'KOYO':'koyo','NTN':'ntn','FAG':'fag','NACHI':'nachi' };
+  const filtered = getFilteredProducts();
+  const grid = document.getElementById('catalogGrid');
+  
+  let result = [];
+  if(currentMarcaFilter) {
+    const key = priceKey[currentMarcaFilter];
+    result = filtered.map(p => prodCard(p, currentMarcaFilter, p[key]));
+  } else {
+    result = filtered.map(p => prodCard(p, 'KOYO', p.koyo));
+  }
+  grid.innerHTML = result.length ? result.join('') : '<div style="color:#555; padding:2rem; grid-column:1/-1;">No se encontraron productos.</div>';
+}
+
+function buildCatalogTable() {
+  buildPriceTable(getFilteredProducts(), 'catalogTable');
+}
+
+renderCatalogGrid();
+buildCatalogTable();
+
+function setView(view, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('gridView').style.display = view === 'grid' ? 'block' : 'none';
+  document.getElementById('tableView').style.display = view === 'table' ? 'block' : 'none';
+}
+
+function addToCart(ref, nombre, marca, precio) {
+  const existing = cart.find(i => i.ref === ref && i.marca === marca);
+  if(existing) { existing.qty++; }
+  else { cart.push({ ref, nombre, marca, precio, qty: 1 }); }
+  updateCartCount();
+  showToast(`✓ ${ref} (${marca}) agregado al carrito`);
+}
+
+function updateCartCount() {
+  const total = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = total;
+}
+
+function renderCart() {
+  const el = document.getElementById('cartContent');
+  const checkout = document.getElementById('checkoutArea');
+  if(!cart.length) {
+    el.innerHTML = `<div class="cart-empty"><div class="icon">🛒</div><p>Tu carrito está vacío</p></div>`;
+    checkout.style.display = 'none';
+    return;
+  }
+  const subtotal = cart.reduce((s,i) => s + i.precio * i.qty, 0);
+  const iva = Math.round(subtotal * 0.19);
+  const total = subtotal + iva;
+  el.innerHTML = `<table class="cart-table">
+    <thead><tr><th>Producto</th><th>Marca</th><th>Precio unit.</th><th>Cantidad</th><th>Subtotal</th><th></th></tr></thead>
+    <tbody>${cart.map((item,i) => `<tr>
+      <td><span style="font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:1px;">${item.ref}</span><br><span style="font-size:12px; color:#666;">${item.nombre}</span></td>
+      <td style="color:var(--rojo); font-size:13px; font-weight:500;">${item.marca}</td>
+      <td>${fmt(item.precio)}</td>
+      <td><div class="qty-ctrl">
+        <button class="qty-btn" onclick="changeQty(${i},-1)">−</button>
+        <span class="qty-num">${item.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${i},1)">+</button>
+      </div></td>
+      <td style="font-weight:500;">${fmt(item.precio * item.qty)}</td>
+      <td><button onclick="removeItem(${i})" style="background:none; border:none; color:#555; cursor:pointer; font-size:16px;">✕</button></td>
+    </tr>`).join('')}</tbody>
+  </table>
+  <div class="cart-summary">
+    <div class="cart-row"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
+    <div class="cart-row"><span>IVA (19%)</span><span>${fmt(iva)}</span></div>
+    <div class="cart-row"><span>Envío</span><span style="color:#2ECC71;">A calcular</span></div>
+    <div class="cart-row total"><span>Total</span><span>${fmt(total)}</span></div>
+  </div>`;
+  checkout.style.display = 'block';
+}
+
+function changeQty(i, delta) {
+  cart[i].qty += delta;
+  if(cart[i].qty <= 0) cart.splice(i, 1);
+  updateCartCount();
+  renderCart();
+}
+function removeItem(i) { cart.splice(i, 1); updateCartCount(); renderCart(); }
+
+function renderPagoResumen() {
+  const subtotal = cart.reduce((s,i) => s + i.precio * i.qty, 0);
+  const iva = Math.round(subtotal * 0.19);
+  const total = subtotal + iva;
+  const el = document.getElementById('pagoResumen');
+  el.innerHTML = `<div style="font-size:12px; color:#888; margin-bottom:8px; text-transform:uppercase; letter-spacing:1px;">Resumen del pedido</div>` +
+    cart.map(i => `<div style="display:flex; justify-content:space-between; font-size:13px; padding:4px 0; color:#AAA;"><span>${i.ref} x${i.qty}</span><span>${fmt(i.precio*i.qty)}</span></div>`).join('') +
+    `<div style="border-top:1px solid #2A2A2A; margin-top:8px; padding-top:8px; display:flex; justify-content:space-between; font-weight:500; font-size:15px;">
+      <span>Total</span><span style="color:var(--rojo);">${fmt(total)}</span>
+    </div>`;
+}
+
+function selectPago(el) {
+  document.querySelectorAll('.pago-metodo').forEach(m => m.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function confirmarPago() {
+  showToast('✓ Pedido confirmado — Recibirás confirmación por correo');
+  cart = [];
+  updateCartCount();
+  setTimeout(() => showPage('inicio'), 2000);
+}
+
+function renderQuotCart() {
+  const el = document.getElementById('quotCart');
+  if(!cart.length) {
+    el.innerHTML = '<div style="color:#555; font-size:13px; padding:1rem; background:#181818; border:1px solid #2A2A2A; border-radius:6px;">Agrega productos desde el catálogo para incluirlos en la cotización.</div>';
+    return;
+  }
+  el.innerHTML = cart.map(i => `<div class="quot-item">
+    <span class="ref">${i.ref}</span>
+    <span class="marca">${i.marca}</span>
+    <span class="cant">x${i.qty}</span>
+  </div>`).join('');
+}
+
+function enviarCotizacion() {
+  const nombre = document.getElementById('qNombre').value;
+  if(!nombre) { showToast('⚠ Por favor ingresa tu nombre'); return; }
+  showToast('✓ Cotización enviada — Te contactaremos en menos de 2 horas');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 3000);
+}
+</script>
+</div>
